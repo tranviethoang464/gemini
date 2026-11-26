@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mục III: Lây nhiễm qua đường máu | 11A2 - nhóm 6</title>
+    <style>
+        :root { --primary: #062c43; --primary-dark: #041e2e; --secondary: #0b4f6c; --bg-light: #f5f8fb; --surface: #ffffff; --text-main: #0f2537; --text-muted: #52677a; --border: #dce6ef; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.7; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 18px rgba(4, 30, 46, 0.18); }
+        .nav-wrap { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+        .nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .nav-links { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.88); text-decoration: none; padding: 7px 12px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { background-color: rgba(255,255,255,0.16); color: #fff; }
+        .class-badge { background-color: var(--primary-dark); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.22); padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+        main { max-width: 960px; width: 100%; margin: 36px auto; padding: 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 6px 24px rgba(6, 44, 67, 0.05); flex: 1; }
+        .pill { display: inline-block; background: #e6f2f8; color: var(--primary); padding: 5px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; }
+        h1 { color: var(--primary); font-size: 1.9rem; font-weight: 800; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--bg-light); }
+        h2 { color: var(--primary); font-size: 1.35rem; margin: 26px 0 12px; padding-left: 12px; border-left: 4px solid var(--secondary); }
+        p { margin-bottom: 14px; text-align: justify; }
+        ul.list { margin: 10px 0 14px 24px; }
+        ul.list li { margin-bottom: 10px; }
+        .vd-box { background: var(--bg-light); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
+        .img-box { text-align: center; margin: 20px 0; background: var(--bg-light); padding: 14px; border-radius: 12px; border: 1px solid var(--border); }
+        .img-box img { max-width: 100%; height: auto; border-radius: 8px; }
+        .img-caption { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; font-style: italic; word-break: break-all; }
+        .nav-btns { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .btn { background: var(--primary); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; }
+        .btn:hover { background: var(--secondary); }
+        footer { background-color: var(--primary-dark); color: #cbd5e1; padding: 26px 24px; text-align: center; font-size: 0.9rem; margin-top: auto; }
+        footer p { margin-bottom: 6px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <a href="../index.html" class="brand">CHUYÊN ĐỀ SINH HỌC</a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li><a href="muc-1-tieu-hoa.html">Mục I</a></li>
+                    <li><a href="muc-2-ho-hap.html">Mục II</a></li>
+                    <li><a href="muc-3-duong-mau.html" class="active">Mục III</a></li>
+                    <li><a href="muc-4-duong-da.html">Mục IV</a></li>
+                    <li><a href="muc-5-bung-phat-dich.html">Mục V</a></li>
+                </ul>
+                <span class="class-badge">11A2 - nhóm 6</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <span class="pill">Mục III</span>
+        <h1>Lây nhiễm qua đường máu</h1>
+
+        <h2>Khái niệm</h2>
+        <p>- Bệnh lây truyền qua đường máu là bệnh có thể lây lan qua sự nhiễm bẩn bởi máu và các dịch cơ thể khác. Máu có thể chứa các mầm bệnh từ vi khuẩn, ký sinh trùng và vi rút.</p>
+        <div class="img-box">
+            <img src="https://hmdhealthcare.com/wp-content/uploads/2023/07/3-most-common-blood-borne-diseases-and-the-ways-to-stay-safe.jpg" alt="Bệnh lây truyền qua đường máu" onerror="this.style.display='none'">
+            <div class="img-caption">Nguồn ảnh: https://hmdhealthcare.com/blog/3-most-common-blood-borne-diseases-and-the-ways-to-stay-safe/</div>
+        </div>
+
+        <h2>Nguyên nhân</h2>
+        <ul class="list">
+            <li>Lây truyền trực tiếp qua các vết thương hở, mũi tiêm qua da, máu bắn trực tiếp vào niêm mạc, truyền máu.</li>
+            <li>Tiếp xúc với các loại mô khác có khả năng lây nhiễm (dịch tiết âm đạo, dịch não tủy, dịch khớp, dịch màng phổi,...)</li>
+            <li>Khử trùng dụng cụ/thiết bị không đúng cách sau mỗi bệnh nhân.</li>
+            <li>Tái sử dụng các vật dụng dùng một lần như kim hoặc lưỡi dao không thể được làm sạch và tiệt trùng đúng cách.</li>
+            <li>Xỏ khuyên và xăm hình không đảm bảo quy chuẩn y tế.</li>
+        </ul>
+        <div class="vd-box">VD: viêm gan B, viêm gan C, HIV</div>
+        <div class="img-box">
+            <img src="https://www.medindia.net/health/conditions/images/blood-borne-diseases.jpg" alt="Đường lây truyền qua máu" onerror="this.style.display='none'">
+            <div class="img-caption">Nguồn ảnh: https://www.medindia.net/health/conditions/blood-borne-diseases.htm</div>
+        </div>
+
+        <ul class="list">
+            <li>Lây truyền qua trung gian như côn trùng khi tác nhân gây bệnh có thể được tìm thấy trong máu</li>
+        </ul>
+        <div class="vd-box">VD: virus West Nile, sốt Zika và sốt rét, sốt xuất huyết.</div>
+        <div class="img-box">
+            <img src="https://www.mayoclinic.org/-/media/kcms/gbs/patient-consumer/images/2013/08/26/10/42/ds00475_im02509_mcdc7_malaria_transmissionthu_jpg.jpg" alt="Lây truyền qua trung gian" onerror="this.style.display='none'">
+            <div class="img-caption">Nguồn ảnh: https://www.mayoclinic.org/diseases-conditions/malaria/symptoms-causes/syc-20351184</div>
+        </div>
+
+        <ul class="list">
+            <li>Lây truyền từ mẹ sang thai nhi</li>
+            <li>Lây truyền qua đường tình dục không an toàn</li>
+            <li>Lây từ sử dụng chất kích thích tiêm tĩnh mạch</li>
+        </ul>
+        <div class="vd-box">VD: Viêm gan B, viêm gan C, giang mai.</div>
+        <div class="img-box">
+            <img src="https://cdn.nhathuoclongchau.com.vn/unsafe/800x0/filters:quality(95)/https://cms-prod.s3-sgn09.fptcloud.com/hiv_lay_qua_duong_nao_1_71f8953358.jpg" alt="Con đường lây nhiễm HIV" onerror="this.style.display='none'">
+            <div class="img-caption">Nguồn ảnh: https://www.pharmacity.vn/hiv-lay-qua-duong-nao.htm</div>
+        </div>
+
+        <div class="nav-btns">
+            <a href="muc-2-ho-hap.html" class="btn">← Mục II</a>
+            <a href="muc-4-duong-da.html" class="btn">Mục IV →</a>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Trường THPT Trần Phú - Hoàn Kiếm</strong> • Zalo: <strong>0967141038</strong></p>
+        <p>© 2026 11A2 - nhóm 6</p>
+    </footer>
+</body>
+</html>

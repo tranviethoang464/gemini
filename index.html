@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11A2 - nhóm 6 | Chuyên Đề Sinh Học</title>
+    <style>
+        :root {
+            --primary: #062c43;
+            --primary-dark: #041e2e;
+            --secondary: #0b4f6c;
+            --bg-light: #f5f8fb;
+            --surface: #ffffff;
+            --text-main: #0f2537;
+            --text-muted: #52677a;
+            --border: #dce6ef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header & Dropdown Menu */
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(4, 30, 46, 0.2);
+        }
+
+        .nav-wrap {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #38bdf8;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-links > li > a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            font-weight: 500;
+            display: block;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-links > li > a:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 265px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 14px 30px rgba(4, 30, 46, 0.22);
+            list-style: none;
+            padding: 8px 0;
+            z-index: 1200;
+        }
+
+        .nav-item:hover .dropdown-menu,
+        .nav-item:focus-within .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #e6f2f8;
+            color: var(--primary);
+        }
+
+        .class-badge {
+            background-color: var(--primary-dark);
+            color: #e0f2fe;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--secondary) 100%);
+            color: #fff;
+            padding: 96px 24px;
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #bae6fd;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.2vw, 3rem);
+            font-weight: 800;
+            line-height: 1.22;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 720px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #fff;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Main Sections */
+        main {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 72px 24px 96px;
+            flex: 1;
+        }
+
+        section {
+            margin-bottom: 84px;
+        }
+
+        .section-kicker {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 36px;
+        }
+
+        /* Mỗi mục thông tin chiếm 1 khu vực ngang riêng */
+        .horizontal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .row-card {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 16px;
+            padding: 32px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            box-shadow: 0 6px 24px rgba(6, 44, 67, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .row-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--secondary);
+            border-left-color: var(--primary);
+            box-shadow: 0 12px 28px rgba(6, 44, 67, 0.1);
+        }
+
+        .row-content {
+            flex: 1;
+        }
+
+        .pill {
+            display: inline-block;
+            background-color: #e6f2f8;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .row-card h3 {
+            font-size: 1.32rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .row-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 740px;
+        }
+
+        .row-action {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .row-action:hover {
+            background-color: var(--secondary);
+        }
+
+        /* 5 thành viên có bubble thông tin căn về giữa */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+        }
+
+        .member-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 6px 24px rgba(6, 44, 67, 0.05);
+        }
+
+        .avatar-wrap {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            background-color: #e6f2f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-placeholder {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .member-card h3 {
+            color: var(--primary);
+            font-size: 1.22rem;
+            font-weight: 700;
+        }
+
+        /* Bubble thông tin căn giữa */
+        .info-bubble {
+            display: inline-block;
+            margin: 0 auto;
+            max-width: 92%;
+            background-color: #e6f2f8;
+            color: var(--primary);
+            border: 1px solid #c3dceb;
+            border-radius: 22px;
+            padding: 12px 20px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(6, 44, 67, 0.06);
+        }
+
+        /* Footer & Contact */
+        footer {
+            background-color: var(--primary-dark);
+            color: #cbd5e1;
+            padding: 56px 24px 26px;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-col p,
+        .footer-col li {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .footer-bottom {
+            max-width: 1120px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 0.88rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 720px) {
+            .row-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
+            .row-action {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-wrap">
+            <a href="index.html" class="brand"><span class="brand-dot"></span><span>CHUYÊN ĐỀ SINH HỌC</span></a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a href="#thong-tin">Thông tin</a></li>
+                    <li class="nav-item">
+                        <a href="#noi-dung">Nội dung ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="noi-dung/muc-1-tieu-hoa.html">I. Lây nhiễm qua đường tiêu hóa</a></li>
+                            <li><a href="noi-dung/muc-2-ho-hap.html">II. Lây nhiễm qua đường hô hấp</a></li>
+                            <li><a href="noi-dung/muc-3-duong-mau.html">III. Lây nhiễm qua đường máu</a></li>
+                            <li><a href="noi-dung/muc-4-duong-da.html">IV. Lây nhiễm qua đường da</a></li>
+                            <li><a href="noi-dung/muc-5-bung-phat-dich.html">V. Điều kiện thuận lợi để bệnh dịch bùng phát thành dịch bệnh</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="#thanh-vien">Thành viên</a></li>
+                    <li class="nav-item"><a href="#lien-he">Liên hệ</a></li>
+                </ul>
+                <span class="class-badge">11A2 - nhóm 6</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">11A2 - nhóm 6 • Chuyên Đề Sinh Học</span>
+            <h1>Các Con Đường Lây Nhiễm & Sự Bùng Phát Bệnh Dịch</h1>
+            <p>Tổng hợp thông tin từng mục chuyên đề trên các khu vực riêng biệt, dẫn tới từng trang chi tiết của 5 mục chính[cite: 2].</p>
+            <a href="#thong-tin" class="btn-primary">Xem thông tin 5 mục</a>
+        </div>
+    </section>
+
+    <main>
+        <!-- MỖI MỤC THÔNG TIN CHIẾM 1 KHU VỰC NGANG RIÊNG -->
+        <section id="thong-tin">
+            <div class="section-kicker">Thông tin chuyên đề</div>
+            <h2 class="section-title" id="noi-dung">Thông Tin 5 Mục Nội Dung</h2>
+            <p class="section-subtitle">Mỗi mục thông tin nằm trên một hàng ngang riêng biệt để dễ theo dõi và mở trang chi tiết[cite: 2].</p>
+
+            <div class="horizontal-list">
+                <article class="row-card">
+                    <div class="row-content">
+                        <span class="pill">Mục I</span>
+                        <h3>Lây nhiễm qua đường tiêu hóa</h3>
+                        <p>Khái niệm, nguyên nhân (vi rút, vi khuẩn, ký sinh trùng, nấm) và phương thức lây truyền qua thực phẩm, nước uống, bàn tay hoặc dụng cụ nhiễm bẩn[cite: 2].</p>
+                    </div>
+                    <a href="noi-dung/muc-1-tieu-hoa.html" class="row-action">Mở trang Mục I →</a>
+                </article>
+
+                <article class="row-card">
+                    <div class="row-content">
+                        <span class="pill">Mục II</span>
+                        <h3>Lây nhiễm qua đường hô hấp</h3>
+                        <p>Tác nhân sinh học (virus, vi khuẩn, nấm), cơ chế phát tán qua giọt bắn, khí dung và bề mặt, cùng yếu tố môi trường, vật chủ và hành vi[cite: 2].</p>
+                    </div>
+                    <a href="noi-dung/muc-2-ho-hap.html" class="row-action">Mở trang Mục II →</a>
+                </article>
+
+                <article class="row-card">
+                    <div class="row-content">
+                        <span class="pill">Mục III</span>
+                        <h3>Lây nhiễm qua đường máu</h3>
+                        <p>Lây truyền qua máu và dịch cơ thể qua vết thương hở, truyền máu, dụng cụ không vô trùng, côn trùng trung gian và từ mẹ sang thai nhi[cite: 2].</p>
+                    </div>
+                    <a href="noi-dung/muc-3-duong-mau.html" class="row-action">Mở trang Mục III →</a>
+                </article>
+
+                <article class="row-card">
+                    <div class="row-content">
+                        <span class="pill">Mục IV</span>
+                        <h3>Lây nhiễm qua đường da</h3>
+                        <p>Mầm bệnh xâm nhập khi da bị tổn thương hoặc tiếp xúc trực tiếp nguồn bệnh, phân biệt với đường máu và ví dụ thực tế[cite: 2].</p>
+                    </div>
+                    <a href="noi-dung/muc-4-duong-da.html" class="row-action">Mở trang Mục IV →</a>
+                </article>
+
+                <article class="row-card">
+                    <div class="row-content">
+                        <span class="pill">Mục V</span>
+                        <h3>Điều kiện thuận lợi để bệnh dịch bùng phát thành dịch bệnh</h3>
+                        <p>Khí hậu và thời tiết, vệ sinh môi trường - an toàn thực phẩm, mật độ dân cư và giao lưu đi lại, điều kiện kinh tế - y tế, nhận thức cộng đồng và miễn dịch[cite: 2].</p>
+                    </div>
+                    <a href="noi-dung/muc-5-bung-phat-dich.html" class="row-action">Mở trang Mục V →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5 THÀNH VIÊN VỚI BUBBLE INFO CĂN GIỮA -->
+        <section id="thanh-vien">
+            <div class="section-kicker">11A2 - nhóm 6</div>
+            <h2 class="section-title">Thành Viên</h2>
+            <p class="section-subtitle">Thông tin phân công của 5 thành viên trong nhóm[cite: 1].</p>
+
+            <div class="members-grid">
+                <article class="member-card">
+                    <div class="avatar-wrap">
+                        <img src="bui-thu-giang.jpg" alt="Profile Bùi Thu Giang"[cite: 3]>
+                    </div>
+                    <h3>Bùi Thu Giang</h3>
+                    <div class="info-bubble">Thuyết trình + Thông tin • Mục I (Lây nhiễm qua đường tiêu hóa)[cite: 1]</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-placeholder">TTH</div>
+                    <h3>Trần Thanh Hoài</h3>
+                    <div class="info-bubble">Thông tin + Thiết kế web • Mục III (Lây nhiễm qua đường máu) &amp; Hỗ trợ chỉnh sửa web[cite: 1]</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-placeholder">PMV</div>
+                    <h3>Phí Minh Vương</h3>
+                    <div class="info-bubble">Thuyết trình + Thông tin • Mục II (Lây nhiễm qua đường hô hấp)[cite: 1]</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-placeholder">TVH</div>
+                    <h3>Trần Việt Hoàng</h3>
+                    <div class="info-bubble">Thiết kế website • Tạo, chỉnh sửa bố cục web &amp; ghi bằng chứng cập nhật web[cite: 1]</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-placeholder">NTH</div>
+                    <h3>Nguyễn Thanh Hà</h3>
+                    <div class="info-bubble">Thông tin + Theo dõi tiến trình • Mục IV, Mục V &amp; bằng chứng thảo luận[cite: 1]</div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="lien-he">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <div class="contact-box">
+                    <p><strong>Địa chỉ:</strong> Trường THPT Trần Phú - Hoàn Kiếm</p>
+                    <p><strong>Zalo:</strong> 0967141038</p>
+                    <p><strong>Nhóm:</strong> 11A2 - nhóm 6</p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Credits</h4>
+                <ul>
+                    <li><strong>Thành viên:</strong> Bùi Thu Giang, Trần Thanh Hoài, Phí Minh Vương, Trần Việt Hoàng, Nguyễn Thanh Hà[cite: 1]</li>
+                    <li><strong>Thiết kế web:</strong> Trần Việt Hoàng, Trần Thanh Hoài[cite: 1]</li>
+                    <li><strong>Nội dung &amp; Thuyết trình:</strong> 11A2 - nhóm 6[cite: 1]</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Nguồn tư liệu &amp; hình ảnh</h4>
+                <ul>
+                    <li>Bệnh viện Đa khoa Quốc tế Thu Cúc[cite: 2]</li>
+                    <li>Phòng khám Đa khoa Thái Thịnh[cite: 2]</li>
+                    <li>Mayo Clinic, HMD Healthcare, Medindia[cite: 2]</li>
+                    <li>Hệ thống nhà thuốc Pharmacity[cite: 2]</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 11A2 - nhóm 6 • Trường THPT Trần Phú - Hoàn Kiếm
+        </div>
+    </footer>
+
+</body>
+</html>
